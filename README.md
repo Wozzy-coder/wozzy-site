@@ -36,6 +36,18 @@ npm run dev     # ビルドして http://localhost:8787 で Workers と同じ動
 
 HTML のクラスを変えたら `npm run build` で `public/styles.css` を作り直してコミットしてください（デプロイ時もビルドしますが、リポジトリの中身とずれないようにするため）。
 
+## 確認用（dev）に公開
+
+```bash
+npx wrangler login
+```
+
+```bash
+npm run deploy:dev
+```
+
+`wozzy-site-dev` という別の Worker として https://wozzy-site-dev.misty-truth-8681.workers.dev に公開されます。本番の `wozzy.jp` には影響しません。
+
 ## デプロイ（Cloudflare Workers Builds）
 
 Cloudflare ダッシュボード → Workers & Pages → 作成 → 「Git リポジトリをインポート」でこのリポジトリを選び、次のように設定します。

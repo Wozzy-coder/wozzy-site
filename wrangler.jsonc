@@ -11,5 +11,13 @@
   // 本番ドメイン。www.wozzy.jp → wozzy.jp のリダイレクトは README の手順（Cloudflare のリダイレクトルール）で設定する
   "routes": [
     { "pattern": "wozzy.jp", "custom_domain": true }
-  ]
+  ],
+  // 確認用：npm run deploy:dev で wozzy-site-dev.<アカウント>.workers.dev に公開（wozzy.jp には影響しない）
+  "env": {
+    "dev": {
+      "name": "wozzy-site-dev",
+      "workers_dev": true,
+      "routes": []
+    }
+  }
 }
