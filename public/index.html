@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,53 +24,59 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Sora:wght@500;700&amp;display=swap">
 <link rel="stylesheet" href="/styles.css">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<script src="/main.js" defer></script>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 
-<header class="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-7 md:px-10">
-<a href="#top" class="flex items-center gap-3 no-underline">
+<header class="site-header">
+<div class="header-inner mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 md:px-10">
+<a href="#top" class="brand flex items-center gap-3 no-underline">
 <img src="/images/wozzy-mark-navy.png" alt="Wozzy" width="50" height="28" class="h-7 w-auto">
 <span class="text-[15px] font-bold">株式会社Wozzy</span>
 </a>
 <nav aria-label="ページ内リンク" class="flex items-center gap-8 text-sm font-medium">
 <div class="hidden gap-8 md:flex">
-<a href="#business" class="no-underline">事業</a>
-<a href="#approach" class="no-underline">大切にしていること</a>
-<a href="#news" class="no-underline">お知らせ</a>
-<a href="#company" class="no-underline">会社概要</a>
+<a href="#business" class="nav-link no-underline">事業</a>
+<a href="#approach" class="nav-link no-underline">大切にしていること</a>
+<a href="#news" class="nav-link no-underline">お知らせ</a>
+<a href="#company" class="nav-link no-underline">会社概要</a>
 </div>
-<a href="#contact" class="rounded-full bg-navy px-5 py-3 text-ghost no-underline hover:text-ghost">お問い合わせ</a>
+<a href="#contact" class="btn magnetic rounded-full bg-navy px-5 py-3 text-ghost no-underline hover:text-ghost">お問い合わせ</a>
 </nav>
+</div>
 </header>
 
 <main id="top">
 
-<section class="mx-auto max-w-[1200px] px-5 pt-[72px] pb-16 md:px-10 md:pt-[152px] md:pb-[136px]">
-<p class="font-sora text-sm font-medium tracking-[.12em] text-navy/60">MISSION</p>
-<h1 class="mt-7 text-[44px] leading-[1.25] font-bold tracking-[-.01em] md:text-[80px]">スポーツで、<br>暮らしをもっと豊かに。</h1>
-<p class="mt-10 max-w-[31em] text-lg leading-[2.05] text-navy/78">体を動かす気持ちよさ。誰かと競い合う楽しさ。同じ時間を過ごした人とのつながり。スポーツがくれるものを、もっと多くの人の毎日に届けます。</p>
+<section class="hero relative isolate mx-auto max-w-[1200px] px-5 pt-[72px] pb-16 md:px-10 md:pt-[152px] md:pb-[136px]">
+<div class="school" aria-hidden="true"><img src="/images/wozzy-mark-school.png" alt="" width="50" height="28" decoding="async"><img src="/images/wozzy-mark-school.png" alt="" width="50" height="28" decoding="async"><img src="/images/wozzy-mark-school.png" alt="" width="50" height="28" decoding="async"><img src="/images/wozzy-mark-school.png" alt="" width="50" height="28" decoding="async"><img src="/images/wozzy-mark-school.png" alt="" width="50" height="28" decoding="async"><img src="/images/wozzy-mark-school.png" alt="" width="50" height="28" decoding="async"><img src="/images/wozzy-mark-school.png" alt="" width="50" height="28" decoding="async"></div>
+<p class="hero-eyebrow font-sora text-sm font-medium tracking-[.12em] text-navy/60">MISSION</p>
+<h1 class="mt-7 text-[44px] leading-[1.25] font-bold tracking-[-.01em] md:text-[80px]"><span class="line"><span>スポーツで、</span></span><span class="line"><span>暮らしをもっと豊かに。</span></span></h1>
+<p class="hero-lead mt-10 max-w-[31em] text-lg leading-[2.05] text-navy/78">体を動かす気持ちよさ。誰かと競い合う楽しさ。同じ時間を過ごした人とのつながり。スポーツがくれるものを、もっと多くの人の毎日に届けます。</p>
 </section>
 
 <section id="business" class="mx-auto max-w-[1200px] px-5 md:px-10">
-<div class="grid grid-cols-1 gap-6 border-t border-navy/14 py-16 md:grid-cols-[240px_minmax(0,1fr)] md:gap-12 md:py-24">
-<div><p class="font-sora text-sm font-medium tracking-[.12em] text-navy/60">WHAT WE DO</p><h2 class="mt-3 text-[28px] font-bold">事業</h2><p class="mt-4 text-[15px] leading-[2] text-navy/78">スポーツを始めるとき、続けるときに必要な「場所」と「仲間」。その両方に出会える仕組みをつくっています。</p></div>
+<div class="rule grid grid-cols-1 gap-6 py-16 md:grid-cols-[240px_minmax(0,1fr)] md:gap-12 md:py-24">
+<div data-reveal><p class="font-sora text-sm font-medium tracking-[.12em] text-navy/60">WHAT WE DO</p><h2 class="mt-3 text-[28px] font-bold">事業</h2><p class="mt-4 text-[15px] leading-[2] text-navy/78">スポーツを始めるとき、続けるときに必要な「場所」と「仲間」。その両方に出会える仕組みをつくっています。</p></div>
 <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
 
-<article class="on-dark flex min-h-[360px] flex-col gap-7 rounded-[20px] bg-spolynks p-10 text-ghost">
+<article data-reveal="card" style="--i:1" class="card tilt on-dark flex min-h-[360px] flex-col gap-7 rounded-[20px] bg-spolynks p-10 text-ghost">
 <div class="flex items-center gap-3">
-<svg width="40" height="40" viewBox="-1 -1 66 66" aria-hidden="true"><rect x="6" y="10" width="40" height="22" rx="11" fill="none" stroke="#D2FA00" stroke-width="7" transform="rotate(-20 26 21)"/><rect x="18" y="30" width="40" height="22" rx="11" fill="none" stroke="#092742" stroke-width="10.5" transform="rotate(-20 38 41)"/><rect x="18" y="30" width="40" height="22" rx="11" fill="none" stroke="#FEFFFA" stroke-width="7" transform="rotate(-20 38 41)"/></svg>
+<svg class="sp-mark" width="40" height="40" viewBox="-1 -1 66 66" aria-hidden="true"><rect x="6" y="10" width="40" height="22" rx="11" fill="none" stroke="#D2FA00" stroke-width="7" transform="rotate(-20 26 21)"/><rect x="18" y="30" width="40" height="22" rx="11" fill="none" stroke="#092742" stroke-width="10.5" transform="rotate(-20 38 41)"/><rect x="18" y="30" width="40" height="22" rx="11" fill="none" stroke="#FEFFFA" stroke-width="7" transform="rotate(-20 38 41)"/></svg>
 <h3 class="font-sora text-[28px] leading-none font-bold tracking-[-.02em]">Spolynks</h3>
 </div>
 <p class="text-sm font-bold text-ghost/70">人と場所をつなぐ</p>
 <p class="text-base leading-[2] text-ghost/85">スポーツ施設の検索・予約サービス。コートの予約から、オープンプレイやレッスンへの参加、支払いまでを、ひとつの画面で。</p>
 <div class="mt-auto flex flex-wrap items-center justify-between gap-4">
 <span class="text-sm font-bold text-pear">2027年1月 提供開始予定</span>
-<a href="https://spolynks.com" class="text-[15px] font-bold text-ghost underline underline-offset-[6px] hover:text-ghost">spolynks.com</a>
+<a href="https://spolynks.com" class="sp-link text-[15px] font-bold text-ghost underline underline-offset-[6px] hover:text-ghost">spolynks.com</a>
 </div>
 </article>
 
-<article class="flex min-h-[360px] flex-col gap-5 rounded-[20px] bg-mist p-10">
-<p class="font-sora text-sm font-medium tracking-[.12em] text-navy/60">COMING SOON</p>
+<article data-reveal="card" style="--i:2" class="card tilt flex min-h-[360px] flex-col gap-5 rounded-[20px] bg-mist p-10">
+<p class="flex items-center gap-2 font-sora text-sm font-medium tracking-[.12em] text-navy/60"><span class="pulse" aria-hidden="true"></span>COMING SOON</p>
 <p class="text-sm font-bold text-navy/60">人と人をつなぐ</p>
 <h3 class="text-[26px] leading-[1.55] font-bold">次のサービスを<br>準備しています。</h3>
 <p class="text-base leading-[2] text-navy/78">同じコートに立った人が、次も一緒にプレーしたくなる。スポーツから始まる、人と人とのつながりを形にします。</p>
@@ -81,46 +87,46 @@
 </section>
 
 <section id="approach" class="mx-auto max-w-[1200px] px-5 md:px-10">
-<div class="grid grid-cols-1 gap-6 border-t border-navy/14 py-16 md:grid-cols-[240px_minmax(0,1fr)] md:gap-12 md:py-24">
-<div><p class="font-sora text-sm font-medium tracking-[.12em] text-navy/60">VALUES</p><h2 class="mt-3 text-[28px] font-bold whitespace-nowrap">大切にしていること</h2></div>
+<div class="rule grid grid-cols-1 gap-6 py-16 md:grid-cols-[240px_minmax(0,1fr)] md:gap-12 md:py-24">
+<div data-reveal><p class="font-sora text-sm font-medium tracking-[.12em] text-navy/60">VALUES</p><h2 class="mt-3 text-[28px] font-bold whitespace-nowrap">大切にしていること</h2></div>
 <div class="grid grid-cols-1 gap-10 md:grid-cols-3">
-<div><p class="font-sora text-[32px] font-bold text-navy/25" aria-hidden="true">01</p><h3 class="mt-4 text-xl leading-[1.6] font-bold">言葉がなくても、<br>つながれる</h3><p class="mt-3 text-[15px] leading-[2] text-navy/78">スポーツは、言葉や国籍、年齢をこえて人をつなぎます。一緒にプレーする仲間に出会えて、そこからつながりが続いていく場をつくります。</p></div>
-<div><p class="font-sora text-[32px] font-bold text-navy/25" aria-hidden="true">02</p><h3 class="mt-4 text-xl leading-[1.6] font-bold">画面の外の体験を、<br>いちばんに</h3><p class="mt-3 text-[15px] leading-[2] text-navy/78">AIやオンラインがあふれる時代だからこそ、コートで体を動かし、人と向き合う時間を大切にします。自分たちも現場に足を運び、そこで見たことからサービスをつくります。</p></div>
-<div><p class="font-sora text-[32px] font-bold text-navy/25" aria-hidden="true">03</p><h3 class="mt-4 text-xl leading-[1.6] font-bold">いらないことは、<br>しない</h3><p class="mt-3 text-[15px] leading-[2] text-navy/78">使う人にとって不要な機能や手続きも、形だけの仕事もつくりません。本当に必要なことだけに力を使います。</p></div>
+<div class="value" data-reveal style="--i:1"><p class="value-num font-sora text-[32px] font-bold text-navy/25" aria-hidden="true"><span>01</span></p><h3 class="mt-4 text-xl leading-[1.6] font-bold">言葉がなくても、<br>つながれる</h3><p class="mt-3 text-[15px] leading-[2] text-navy/78">スポーツは、言葉や国籍、年齢をこえて人をつなぎます。一緒にプレーする仲間に出会えて、そこからつながりが続いていく場をつくります。</p></div>
+<div class="value" data-reveal style="--i:2"><p class="value-num font-sora text-[32px] font-bold text-navy/25" aria-hidden="true"><span>02</span></p><h3 class="mt-4 text-xl leading-[1.6] font-bold">画面の外の体験を、<br>いちばんに</h3><p class="mt-3 text-[15px] leading-[2] text-navy/78">AIやオンラインがあふれる時代だからこそ、コートで体を動かし、人と向き合う時間を大切にします。自分たちも現場に足を運び、そこで見たことからサービスをつくります。</p></div>
+<div class="value" data-reveal style="--i:3"><p class="value-num font-sora text-[32px] font-bold text-navy/25" aria-hidden="true"><span>03</span></p><h3 class="mt-4 text-xl leading-[1.6] font-bold">いらないことは、<br>しない</h3><p class="mt-3 text-[15px] leading-[2] text-navy/78">使う人にとって不要な機能や手続きも、形だけの仕事もつくりません。本当に必要なことだけに力を使います。</p></div>
 </div>
 </div>
 </section>
 
 <section id="news" class="mx-auto max-w-[1200px] px-5 md:px-10">
-<div class="grid grid-cols-1 gap-6 border-t border-navy/14 py-16 md:grid-cols-[240px_minmax(0,1fr)] md:gap-12 md:py-24">
-<div><p class="font-sora text-sm font-medium tracking-[.12em] text-navy/60">NEWS</p><h2 class="mt-3 text-[28px] font-bold">お知らせ</h2></div>
+<div class="rule grid grid-cols-1 gap-6 py-16 md:grid-cols-[240px_minmax(0,1fr)] md:gap-12 md:py-24">
+<div data-reveal><p class="font-sora text-sm font-medium tracking-[.12em] text-navy/60">NEWS</p><h2 class="mt-3 text-[28px] font-bold">お知らせ</h2></div>
 <div class="border-t border-navy/14">
-<div class="flex flex-col gap-1 border-b border-navy/14 py-5 md:flex-row md:gap-10"><time datetime="2026-12" class="w-[120px] shrink-0 font-sora text-[15px] text-navy/60">2026.12</time><span class="text-base leading-[1.8]">株式会社Wozzyのウェブサイトを公開しました。</span></div>
+<div data-reveal class="data-row flex flex-col gap-1 border-b border-navy/14 py-5 md:flex-row md:gap-10"><time datetime="2026-12" class="w-[120px] shrink-0 font-sora text-[15px] text-navy/60">2026.12</time><span class="text-base leading-[1.8]">株式会社Wozzyのウェブサイトを公開しました。</span></div>
 </div>
 </div>
 </section>
 
 <section id="company" class="mx-auto max-w-[1200px] px-5 md:px-10">
-<div class="grid grid-cols-1 gap-6 border-t border-navy/14 py-16 md:grid-cols-[240px_minmax(0,1fr)] md:gap-12 md:py-24">
-<div><p class="font-sora text-sm font-medium tracking-[.12em] text-navy/60">COMPANY</p><h2 class="mt-3 text-[28px] font-bold">会社概要</h2></div>
+<div class="rule grid grid-cols-1 gap-6 py-16 md:grid-cols-[240px_minmax(0,1fr)] md:gap-12 md:py-24">
+<div data-reveal><p class="font-sora text-sm font-medium tracking-[.12em] text-navy/60">COMPANY</p><h2 class="mt-3 text-[28px] font-bold">会社概要</h2></div>
 <dl class="border-t border-navy/14">
-<div class="flex flex-col gap-1 border-b border-navy/14 py-5 md:flex-row md:gap-10"><dt class="w-[120px] shrink-0 text-sm text-navy/65">会社名</dt><dd class="text-base">株式会社Wozzy（設立準備中）</dd></div>
-<div class="flex flex-col gap-1 border-b border-navy/14 py-5 md:flex-row md:gap-10"><dt class="w-[120px] shrink-0 text-sm text-navy/65">代表者</dt><dd class="text-base">代表取締役 魚島琉生</dd></div>
-<div class="flex flex-col gap-1 border-b border-navy/14 py-5 md:flex-row md:gap-10"><dt class="w-[120px] shrink-0 text-sm text-navy/65">事業内容</dt><dd class="text-base leading-[1.8]">スポーツに関するインターネットサービスの企画・開発・運営<br><span class="text-sm text-navy/65">スポーツ施設の検索・予約サービス「Spolynks」</span></dd></div>
+<div data-reveal class="data-row flex flex-col gap-1 border-b border-navy/14 py-5 md:flex-row md:gap-10"><dt class="w-[120px] shrink-0 text-sm text-navy/65">会社名</dt><dd class="text-base">株式会社Wozzy（設立準備中）</dd></div>
+<div data-reveal class="data-row flex flex-col gap-1 border-b border-navy/14 py-5 md:flex-row md:gap-10"><dt class="w-[120px] shrink-0 text-sm text-navy/65">代表者</dt><dd class="text-base">代表取締役 魚島琉生</dd></div>
+<div data-reveal class="data-row flex flex-col gap-1 border-b border-navy/14 py-5 md:flex-row md:gap-10"><dt class="w-[120px] shrink-0 text-sm text-navy/65">事業内容</dt><dd class="text-base leading-[1.8]">スポーツに関するインターネットサービスの企画・開発・運営<br><span class="text-sm text-navy/65">スポーツ施設の検索・予約サービス「Spolynks」</span></dd></div>
 </dl>
 </div>
 </section>
 
 <section id="contact" class="mx-auto max-w-[1200px] px-5 md:px-10">
-<div class="grid grid-cols-1 gap-6 border-t border-navy/14 py-16 md:grid-cols-[240px_minmax(0,1fr)] md:gap-12 md:py-24">
-<div><p class="font-sora text-sm font-medium tracking-[.12em] text-navy/60">CONTACT</p><h2 class="mt-3 text-[28px] font-bold">お問い合わせ</h2><p class="mt-4 text-sm leading-[1.9] text-navy/72">サービスについて、協業や取材のご相談などはこちらから。</p></div>
+<div class="rule grid grid-cols-1 gap-6 py-16 md:grid-cols-[240px_minmax(0,1fr)] md:gap-12 md:py-24">
+<div data-reveal><p class="font-sora text-sm font-medium tracking-[.12em] text-navy/60">CONTACT</p><h2 class="mt-3 text-[28px] font-bold">お問い合わせ</h2><p class="mt-4 text-sm leading-[1.9] text-navy/72">サービスについて、協業や取材のご相談などはこちらから。</p></div>
 <form id="contact-form" action="mailto:contact@wozzy.jp" method="post" enctype="text/plain" class="flex max-w-[640px] flex-col gap-6">
-<div class="flex flex-col gap-2"><label for="kind" class="text-sm font-bold">ご用件</label><select id="kind" name="kind" class="rounded-[10px] border border-navy/28 bg-white px-4 py-3.5 text-base text-navy"><option>サービスについて</option><option>施設の掲載・協業について</option><option>取材について</option><option>そのほか</option></select></div>
-<div class="flex flex-col gap-2"><label for="name" class="text-sm font-bold">お名前</label><input id="name" name="name" type="text" autocomplete="name" required class="rounded-[10px] border border-navy/28 bg-white px-4 py-3.5 text-base text-navy"></div>
-<div class="flex flex-col gap-2"><label for="mail" class="text-sm font-bold">メールアドレス</label><input id="mail" name="mail" type="email" autocomplete="email" required class="rounded-[10px] border border-navy/28 bg-white px-4 py-3.5 text-base text-navy"></div>
-<div class="flex flex-col gap-2"><label for="body" class="text-sm font-bold">内容</label><textarea id="body" name="body" rows="6" required class="rounded-[10px] border border-navy/28 bg-white px-4 py-3.5 text-base text-navy"></textarea></div>
-<p class="text-[13px] leading-[1.8] text-navy/72">送信すると、<a href="/privacy" class="underline underline-offset-4">プライバシーポリシー</a>に同意したものとみなします。</p>
-<button type="submit" class="cursor-pointer self-start rounded-full border-0 bg-navy px-9 py-4 text-[15px] font-bold text-ghost">送信する</button>
+<div data-reveal class="field flex flex-col gap-2"><label for="kind" class="text-sm font-bold">ご用件</label><select id="kind" name="kind" class="rounded-[10px] border border-navy/28 bg-white px-4 py-3.5 text-base text-navy"><option>サービスについて</option><option>施設の掲載・協業について</option><option>取材について</option><option>そのほか</option></select></div>
+<div data-reveal class="field flex flex-col gap-2"><label for="name" class="text-sm font-bold">お名前</label><input id="name" name="name" type="text" autocomplete="name" required class="rounded-[10px] border border-navy/28 bg-white px-4 py-3.5 text-base text-navy"></div>
+<div data-reveal class="field flex flex-col gap-2"><label for="mail" class="text-sm font-bold">メールアドレス</label><input id="mail" name="mail" type="email" autocomplete="email" required class="rounded-[10px] border border-navy/28 bg-white px-4 py-3.5 text-base text-navy"></div>
+<div data-reveal class="field flex flex-col gap-2"><label for="body" class="text-sm font-bold">内容</label><textarea id="body" name="body" rows="6" required class="rounded-[10px] border border-navy/28 bg-white px-4 py-3.5 text-base text-navy"></textarea></div>
+<p data-reveal class="text-[13px] leading-[1.8] text-navy/72">送信すると、<a href="/privacy" class="underline underline-offset-4">プライバシーポリシー</a>に同意したものとみなします。</p>
+<button data-reveal type="submit" class="btn magnetic cursor-pointer self-start rounded-full border-0 bg-navy px-9 py-4 text-[15px] font-bold text-ghost">送信する</button>
 </form>
 </div>
 </section>
@@ -129,7 +135,7 @@
 
 <footer class="border-t border-navy/14">
 <div class="mx-auto flex max-w-[1200px] flex-wrap items-end justify-between gap-6 px-5 pt-12 pb-14 md:px-10">
-<img src="/images/wozzy-logo-navy.png" alt="Wozzy" width="65" height="52" class="h-[52px] w-auto">
+<img src="/images/wozzy-logo-navy.png" alt="Wozzy" width="65" height="52" class="footer-logo h-[52px] w-auto">
 <div class="flex flex-wrap items-center gap-7 text-[13px] text-navy/65">
 <a href="/privacy" class="text-navy/72 no-underline hover:text-navy/72">プライバシーポリシー</a>
 <a href="https://spolynks.com" class="text-navy/72 no-underline hover:text-navy/72">Spolynks</a>
