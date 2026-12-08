@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wozzy-site",
+  "compatibility_date": "2026-12-01",
+  // 静的アセットのみ（Worker スクリプトなし）
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  // 本番ドメイン。www.wozzy.jp → wozzy.jp のリダイレクトは README の手順（Cloudflare のリダイレクトルール）で設定する
+  "routes": [
+    { "pattern": "wozzy.jp", "custom_domain": true }
+  ]
+}

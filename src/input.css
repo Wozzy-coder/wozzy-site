@@ -1,0 +1,50 @@
+@import "tailwindcss" source(none);
+@source "../public/**/*.html";
+
+@theme {
+  /* 色 */
+  --color-ghost: #FEFFFA;        /* 背景 Ghost White */
+  --color-mist: #F1F3F1;         /* 明るいブロック */
+  --color-navy: #152242;         /* 文字・会社の色 Wozzy Navy */
+  --color-navy-hover: #3A4A6B;
+  --color-spolynks: #092742;     /* Spolynks Navy */
+  --color-pear: #D2FA00;         /* Neon Pear */
+
+  /* フォント */
+  --font-sans: "Noto Sans JP", sans-serif;
+  --font-sora: "Sora", sans-serif;
+
+  /* デザインの @media (max-width:760px) に合わせ、761px 以上を md とする */
+  --breakpoint-md: 761px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    margin: 0;
+    background: var(--color-ghost);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+  }
+  a {
+    color: var(--color-navy);
+  }
+  a:hover {
+    color: var(--color-navy-hover);
+  }
+  /* キーボード操作時のフォーカス表示 */
+  :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-pear);
+  }
+}
