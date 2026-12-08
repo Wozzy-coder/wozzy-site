@@ -120,13 +120,13 @@
 <section id="contact" class="mx-auto max-w-[1200px] px-5 md:px-10">
 <div class="rule grid grid-cols-1 gap-6 py-16 md:grid-cols-[240px_minmax(0,1fr)] md:gap-12 md:py-24">
 <div data-reveal><p class="font-sora text-sm font-medium tracking-[.12em] text-navy/60">CONTACT</p><h2 class="mt-3 text-[28px] font-bold">お問い合わせ</h2><p class="mt-4 text-sm leading-[1.9] text-navy/72">サービスについて、協業や取材のご相談などはこちらから。</p></div>
-<form id="contact-form" action="mailto:contact@wozzy.jp" method="post" enctype="text/plain" class="flex max-w-[640px] flex-col gap-6">
-<div data-reveal class="field flex flex-col gap-2"><label for="kind" class="text-sm font-bold">ご用件</label><select id="kind" name="kind" class="rounded-[10px] border border-navy/28 bg-white px-4 py-3.5 text-base text-navy"><option>サービスについて</option><option>施設の掲載・協業について</option><option>取材について</option><option>そのほか</option></select></div>
-<div data-reveal class="field flex flex-col gap-2"><label for="name" class="text-sm font-bold">お名前</label><input id="name" name="name" type="text" autocomplete="name" required class="rounded-[10px] border border-navy/28 bg-white px-4 py-3.5 text-base text-navy"></div>
-<div data-reveal class="field flex flex-col gap-2"><label for="mail" class="text-sm font-bold">メールアドレス</label><input id="mail" name="mail" type="email" autocomplete="email" required class="rounded-[10px] border border-navy/28 bg-white px-4 py-3.5 text-base text-navy"></div>
-<div data-reveal class="field flex flex-col gap-2"><label for="body" class="text-sm font-bold">内容</label><textarea id="body" name="body" rows="6" required class="rounded-[10px] border border-navy/28 bg-white px-4 py-3.5 text-base text-navy"></textarea></div>
-<p data-reveal class="text-[13px] leading-[1.8] text-navy/72">送信すると、<a href="/privacy" class="underline underline-offset-4">プライバシーポリシー</a>に同意したものとみなします。</p>
-<button data-reveal type="submit" class="btn magnetic cursor-pointer self-start rounded-full border-0 bg-navy px-9 py-4 text-[15px] font-bold text-ghost">送信する</button>
+<form data-reveal="pop" id="contact-form" action="mailto:contact@wozzy.jp" method="post" enctype="text/plain" class="flex max-w-[640px] flex-col gap-6">
+<div class="field flex flex-col gap-2"><label for="kind" class="text-sm font-bold">ご用件</label><select id="kind" name="kind" class="rounded-[10px] border border-navy/28 bg-white px-4 py-3.5 text-base text-navy"><option>サービスについて</option><option>施設の掲載・協業について</option><option>取材について</option><option>そのほか</option></select></div>
+<div class="field flex flex-col gap-2"><label for="name" class="text-sm font-bold">お名前</label><input id="name" name="name" type="text" autocomplete="name" required class="rounded-[10px] border border-navy/28 bg-white px-4 py-3.5 text-base text-navy"></div>
+<div class="field flex flex-col gap-2"><label for="mail" class="text-sm font-bold">メールアドレス</label><input id="mail" name="mail" type="email" autocomplete="email" required class="rounded-[10px] border border-navy/28 bg-white px-4 py-3.5 text-base text-navy"></div>
+<div class="field flex flex-col gap-2"><label for="body" class="text-sm font-bold">内容</label><textarea id="body" name="body" rows="6" required class="rounded-[10px] border border-navy/28 bg-white px-4 py-3.5 text-base text-navy"></textarea></div>
+<p class="text-[13px] leading-[1.8] text-navy/72">送信すると、<a href="/privacy" class="underline underline-offset-4">プライバシーポリシー</a>に同意したものとみなします。</p>
+<button type="submit" class="cursor-pointer transition-shadow duration-300 hover:shadow-[0_12px_28px_-12px_rgb(21_34_66/.7)] self-start rounded-full border-0 bg-navy px-9 py-4 text-[15px] font-bold text-ghost">送信する</button>
 </form>
 </div>
 </section>

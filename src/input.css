@@ -151,6 +151,8 @@
     transition-delay: calc(var(--i, 0) * 90ms);
   }
   .js [data-reveal="card"] { transform: translateY(48px) scale(.96); }
+  /* お問い合わせ：中身をまとめて一度に出す */
+  .js [data-reveal="pop"] { transform: translateY(24px) scale(.94); transition: opacity .5s ease-out, transform .7s var(--ease-spring); }
   .js [data-reveal].is-in { opacity: 1; transform: none; }
   /* 出現後はホバー用の速い transition に切り替える */
   .js [data-reveal].is-done { transition: transform .5s var(--ease-out-expo), box-shadow .5s, opacity .3s; transition-delay: 0s; }
@@ -208,16 +210,14 @@
   .data-row:hover::after { transform: scaleX(1); }
 
   /* ---- フォーム ---- */
-  .field label { transition: color .3s, transform .3s var(--ease-out-expo); transform-origin: left; }
   .field input, .field select, .field textarea {
-    transition: border-color .3s, box-shadow .4s var(--ease-out-expo), transform .3s var(--ease-out-expo);
+    transition: border-color .2s, box-shadow .2s;
   }
   .field input:hover, .field select:hover, .field textarea:hover { border-color: rgb(21 34 66 / .5); }
   .field input:focus, .field select:focus, .field textarea:focus {
     outline: none; border-color: var(--color-navy); box-shadow: 0 0 0 4px rgb(21 34 66 / .12);
   }
-  .field:focus-within label { transform: translateX(4px); }
-  .field input:user-invalid, .field textarea:user-invalid { border-color: #B42318; animation: shake .4s; }
+  .field input:user-invalid, .field textarea:user-invalid { border-color: #B42318; }
 
   /* ---- フッター ---- */
   .footer-logo { transition: transform .6s var(--ease-spring); }
@@ -245,7 +245,6 @@
 @keyframes link-a { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-1.5px, -1.5px); } }
 @keyframes pulse { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(3); opacity: 0; } }
 @keyframes ripple { to { transform: scale(2.6); opacity: 0; } }
-@keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
