@@ -174,6 +174,7 @@
     transition: opacity .4s;
   }
   .card.bg-mist::after { background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgb(21 34 66 / .07), transparent 45%); }
+  .card-spolinks::after { background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / .12), transparent 45%); }
   .card:hover::after { opacity: 1; }
   .card.is-done:hover { box-shadow: 0 30px 60px -30px rgb(9 39 66 / .55); }
   .js .card.is-done, .no-js .card { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px)); }
@@ -181,11 +182,17 @@
 
   .sp-mark { transition: transform .8s var(--ease-spring); }
   .card:hover .sp-mark { transform: rotate(-24deg) scale(1.12); }
+  .sl-mark { transition: transform .8s var(--ease-spring); }
+  .card:hover .sl-mark { transform: rotate(-8deg) scale(1.12); }
+  .sl-link { text-decoration-color: rgb(255 255 255 / .5); }
+  .sl-link:hover { text-decoration-color: #fff; }
+  .on-dark.card-spolinks :focus-visible { outline-color: #fff; }
   .sp-mark rect:first-child { animation: link-a 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
   .sp-link { transition: text-underline-offset .3s var(--ease-out-expo), text-decoration-color .3s; text-decoration-color: rgb(210 250 0 / .6); }
   .sp-link:hover { text-underline-offset: 10px; text-decoration-color: var(--color-pear); }
 
   .pulse { position: relative; width: 8px; height: 8px; border-radius: 9999px; background: var(--color-navy); }
+  .pulse.pulse-light, .pulse.pulse-light::after { background: #4ADE80; }
   .pulse::after {
     content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--color-navy);
     animation: pulse 2s var(--ease-out-expo) infinite;
