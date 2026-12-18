@@ -101,8 +101,8 @@
     c.addEventListener('pointermove', function (e) {
       var r = c.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      c.style.setProperty('--ry', ((x - 0.5) * 8).toFixed(2) + 'deg');
-      c.style.setProperty('--rx', ((0.5 - y) * 8).toFixed(2) + 'deg');
+      c.style.setProperty('--ry', ((x - 0.5) * 3).toFixed(2) + 'deg');
+      c.style.setProperty('--rx', ((0.5 - y) * 4).toFixed(2) + 'deg');
       c.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
       c.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
     });
