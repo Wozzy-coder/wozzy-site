@@ -1,0 +1,18 @@
+{
+  "name": "wozzy-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "株式会社Wozzy コーポレートサイト（wozzy.jp）",
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./public/styles.css --minify",
+    "watch": "tailwindcss -i ./src/input.css -o ./public/styles.css --watch",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "deploy:dev": "npm run build && wrangler deploy --env dev"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "wrangler": "^4.171.1"
+  }
+}

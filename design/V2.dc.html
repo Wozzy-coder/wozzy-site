@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>株式会社Wozzy トップページ（新しい案）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Sora:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#FEFFFA}
+a{color:#152242}a:hover{color:#3A4A6B}
+.wrap{max-width:1120px;margin:0 auto;padding:0 40px}
+.sec{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;padding:96px 0;border-top:1px solid rgba(21,34,66,.14)}
+.nav{display:flex}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.row{display:flex;gap:40px;padding:20px 0;border-bottom:1px solid rgba(21,34,66,.14)}
+.field{display:flex;flex-direction:column;gap:8px}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;color:#152242;background:#FFFFFF;border:1px solid rgba(21,34,66,.28);border-radius:10px;padding:14px 16px}
+@media (max-width:760px){
+.wrap{padding:0 20px}
+.sec{grid-template-columns:1fr;gap:24px;padding:64px 0}
+.nav{display:none}
+.svc,.ways{grid-template-columns:1fr}
+.hero-h{font-size:44px !important}
+.hero{padding:72px 0 64px !important}
+.row{flex-direction:column;gap:4px}
+}
+</style>
+</helmet>
+<div style="font-family:'Noto Sans JP',sans-serif;color:#152242;background:#FEFFFA">
+
+<header class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:28px">
+<a href="#top" style="display:flex;align-items:center;gap:12px;text-decoration:none">
+<img src="/_blob/50e0ecace8e4f2250480eb0c6bef9d01" alt="Wozzy" style="height:28px;width:auto">
+<span style="font-weight:700;font-size:15px">株式会社Wozzy</span>
+</a>
+<nav aria-label="ページ内リンク" style="display:flex;align-items:center;gap:32px;font-size:14px;font-weight:500">
+<div class="nav" style="gap:32px">
+<a href="#business" style="text-decoration:none">事業</a>
+<a href="#approach" style="text-decoration:none">大切にしていること</a>
+<a href="#news" style="text-decoration:none">お知らせ</a>
+<a href="#company" style="text-decoration:none">会社概要</a>
+</div>
+<a href="#contact" style="text-decoration:none;background:#152242;color:#FEFFFA;padding:12px 20px;border-radius:999px">お問い合わせ</a>
+</nav>
+</header>
+
+<main id="top">
+
+<section class="wrap hero" style="padding-top:152px;padding-bottom:136px">
+<p style="margin:0;font-family:Sora,sans-serif;font-size:14px;font-weight:500;letter-spacing:.12em;color:rgba(21,34,66,.6)">MISSION</p>
+<h1 class="hero-h" style="margin:28px 0 0;font-size:80px;line-height:1.25;font-weight:700;letter-spacing:-.01em">スポーツで、<br>暮らしをもっと豊かに。</h1>
+<p style="margin:40px 0 0;font-size:18px;line-height:2.05;color:rgba(21,34,66,.78);max-width:31em">体を動かす気持ちよさ。誰かと競い合う楽しさ。同じ時間を過ごした人とのつながり。スポーツがくれるものを、もっと多くの人の毎日に届けます。</p>
+</section>
+
+<section id="business" class="wrap">
+<div class="sec">
+<div><p style="margin:0;font-family:Sora,sans-serif;font-size:14px;font-weight:500;letter-spacing:.12em;color:rgba(21,34,66,.6)">WHAT WE DO</p><h2 style="margin:12px 0 0;font-size:28px;font-weight:700">事業</h2><p style="margin:16px 0 0;font-size:15px;line-height:2;color:rgba(21,34,66,.78)">スポーツを始めるとき、続けるときに必要な「場所」と「仲間」。その両方に出会える仕組みをつくっています。</p></div>
+<div class="svc">
+
+<article style="background:#092742;color:#FEFFFA;border-radius:20px;padding:40px;display:flex;flex-direction:column;gap:28px;min-height:360px">
+<div style="display:flex;align-items:center;gap:12px">
+<svg width="40" height="40" viewBox="-1 -1 66 66" aria-hidden="true"><rect x="6" y="10" width="40" height="22" rx="11" fill="none" stroke="#D2FA00" stroke-width="7" transform="rotate(-20 26 21)"></rect><rect x="18" y="30" width="40" height="22" rx="11" fill="none" stroke="#092742" stroke-width="10.5" transform="rotate(-20 38 41)"></rect><rect x="18" y="30" width="40" height="22" rx="11" fill="none" stroke="#FEFFFA" stroke-width="7" transform="rotate(-20 38 41)"></rect></svg>
+<span style="font-family:Sora,sans-serif;font-weight:700;font-size:28px;letter-spacing:-.02em;line-height:1">Spolynks</span>
+</div>
+<p style="margin:0;font-size:14px;font-weight:700;color:rgba(254,255,250,.7)">人と場所をつなぐ</p>
+<p style="margin:0;font-size:16px;line-height:2;color:rgba(254,255,250,.85)">スポーツ施設の検索・予約サービス。コートの予約から、オープンプレイやレッスンへの参加、支払いまでを、ひとつの画面で。</p>
+<div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+<span style="font-size:14px;color:#D2FA00;font-weight:700">2027年1月 提供開始</span>
+<a href="https://spolynks.com" style="color:#FEFFFA;font-size:15px;font-weight:700;text-underline-offset:6px">spolynks.com</a>
+</div>
+</article>
+
+<article style="background:#F1F3F1;border-radius:20px;padding:40px;display:flex;flex-direction:column;gap:20px;min-height:360px">
+<p style="margin:0;font-family:Sora,sans-serif;font-size:14px;font-weight:500;letter-spacing:.12em;color:rgba(21,34,66,.6)">COMING SOON</p>
+<p style="margin:0;font-size:14px;font-weight:700;color:rgba(21,34,66,.6)">人と人をつなぐ</p>
+<h3 style="margin:0;font-size:26px;line-height:1.55;font-weight:700">次のサービスを<br>準備しています。</h3>
+<p style="margin:0;font-size:16px;line-height:2;color:rgba(21,34,66,.78)">同じコートに立った人が、次も一緒にプレーしたくなる。スポーツから始まる、人と人とのつながりを形にします。</p>
+</article>
+
+</div>
+</div>
+</section>
+
+<section id="approach" class="wrap">
+<div class="sec">
+<div><p style="margin:0;font-family:Sora,sans-serif;font-size:14px;font-weight:500;letter-spacing:.12em;color:rgba(21,34,66,.6)">VALUES</p><h2 style="margin: 12px 0 0; font-size: 28px; font-weight: 700; width: 259px; height: 77px">大切にしていること</h2></div>
+<div class="ways">
+<div><p style="margin:0;font-family:Sora,sans-serif;font-size:32px;font-weight:700;color:rgba(21,34,66,.25)">01</p><h3 style="margin:16px 0 0;font-size:20px;line-height:1.6;font-weight:700">言葉がなくても、<br>つながれる</h3><p style="margin:12px 0 0;font-size:15px;line-height:2;color:rgba(21,34,66,.78)">スポーツは、言葉や国籍、年齢をこえて人をつなぎます。一緒にプレーする仲間に出会えて、そこからつながりが続いていく場をつくります。</p></div>
+<div><p style="margin:0;font-family:Sora,sans-serif;font-size:32px;font-weight:700;color:rgba(21,34,66,.25)">02</p><h3 style="margin:16px 0 0;font-size:20px;line-height:1.6;font-weight:700">画面の外の体験を、<br>いちばんに</h3><p style="margin:12px 0 0;font-size:15px;line-height:2;color:rgba(21,34,66,.78)">AIやオンラインがあふれる時代だからこそ、コートで体を動かし、人と向き合う時間を大切にします。自分たちも現場に足を運び、そこで見たことからサービスをつくります。</p></div>
+<div><p style="margin:0;font-family:Sora,sans-serif;font-size:32px;font-weight:700;color:rgba(21,34,66,.25)">03</p><h3 style="margin:16px 0 0;font-size:20px;line-height:1.6;font-weight:700">いらないことは、<br>しない</h3><p style="margin:12px 0 0;font-size:15px;line-height:2;color:rgba(21,34,66,.78)">使う人にとって不要な機能や手続きも、形だけの仕事もつくりません。本当に必要なことだけに力を使います。</p></div>
+</div>
+</div>
+</section>
+
+<section id="news" class="wrap">
+<div class="sec">
+<div><p style="margin:0;font-family:Sora,sans-serif;font-size:14px;font-weight:500;letter-spacing:.12em;color:rgba(21,34,66,.6)">NEWS</p><h2 style="margin:12px 0 0;font-size:28px;font-weight:700">お知らせ</h2></div>
+<div style="border-top:1px solid rgba(21,34,66,.14)">
+<div class="row"><span style="width:120px;flex-shrink:0;font-family:Sora,sans-serif;font-size:15px;color:rgba(21,34,66,.6)">2027.01</span><span style="font-size:16px;line-height:1.8">スポーツ施設の検索・予約サービス「Spolynks」の提供を開始しました。</span></div>
+<div class="row"><span style="width:120px;flex-shrink:0;font-family:Sora,sans-serif;font-size:15px;color:rgba(21,34,66,.6)">2027.01</span><span style="font-size:16px;line-height:1.8">株式会社Wozzyを設立しました。</span></div>
+</div>
+</div>
+</section>
+
+<section id="company" class="wrap">
+<div class="sec">
+<div><p style="margin:0;font-family:Sora,sans-serif;font-size:14px;font-weight:500;letter-spacing:.12em;color:rgba(21,34,66,.6)">COMPANY</p><h2 style="margin:12px 0 0;font-size:28px;font-weight:700">会社概要</h2></div>
+<dl style="margin:0;border-top:1px solid rgba(21,34,66,.14)">
+<div class="row"><dt style="width:120px;flex-shrink:0;font-size:14px;color:rgba(21,34,66,.65)">会社名</dt><dd style="margin:0;font-size:16px">株式会社Wozzy（Wozzy Inc.）</dd></div>
+<div class="row"><dt style="width:120px;flex-shrink:0;font-size:14px;color:rgba(21,34,66,.65)">社名とロゴ</dt><dd style="margin:0;font-size:16px;line-height:1.8">ロゴのマークは、群れで泳ぐ魚がモチーフです。ひとりで来た人も自然と輪に加わり、一緒に動ける。そんな場をつくっていく思いを込めています。</dd></div>
+<div class="row"><dt style="width:120px;flex-shrink:0;font-size:14px;color:rgba(21,34,66,.65)">設立</dt><dd style="margin:0;font-size:16px">[設立年月日]</dd></div>
+<div class="row"><dt style="width:120px;flex-shrink:0;font-size:14px;color:rgba(21,34,66,.65)">所在地</dt><dd style="margin:0;font-size:16px">東京都世田谷区[以下の住所]</dd></div>
+<div class="row"><dt style="width:120px;flex-shrink:0;font-size:14px;color:rgba(21,34,66,.65)">代表者</dt><dd style="margin:0;font-size:16px">代表取締役 [代表者名]</dd></div>
+<div class="row"><dt style="width:120px;flex-shrink:0;font-size:14px;color:rgba(21,34,66,.65)">事業内容</dt><dd style="margin:0;font-size:16px;line-height:1.8">スポーツに関するインターネットサービスの企画・開発・運営<br><span style="font-size:14px;color:rgba(21,34,66,.65)">スポーツ施設の検索・予約サービス「Spolynks」</span></dd></div>
+</dl>
+</div>
+</section>
+
+<section id="contact" class="wrap">
+<div class="sec">
+<div><p style="margin:0;font-family:Sora,sans-serif;font-size:14px;font-weight:500;letter-spacing:.12em;color:rgba(21,34,66,.6)">CONTACT</p><h2 style="margin:12px 0 0;font-size:28px;font-weight:700">お問い合わせ</h2><p style="margin:16px 0 0;font-size:14px;line-height:1.9;color:rgba(21,34,66,.72)">サービスについて、協業や取材のご相談などはこちらから。</p></div>
+<form style="display:flex;flex-direction:column;gap:24px;max-width:640px">
+<div class="field"><label for="kind" style="font-size:14px;font-weight:700">ご用件</label><select id="kind"><option>サービスについて</option><option>施設の掲載・協業について</option><option>取材について</option><option>そのほか</option></select></div>
+<div class="field"><label for="name" style="font-size:14px;font-weight:700">お名前</label><input id="name" type="text" autocomplete="name"></div>
+<div class="field"><label for="mail" style="font-size:14px;font-weight:700">メールアドレス</label><input id="mail" type="email" autocomplete="email"></div>
+<div class="field"><label for="body" style="font-size:14px;font-weight:700">内容</label><textarea id="body" rows="6"></textarea></div>
+<p style="margin:0;font-size:13px;line-height:1.8;color:rgba(21,34,66,.72)">送信すると、<a href="#privacy" style="text-underline-offset:4px">プライバシーポリシー</a>に同意したものとみなします。</p>
+<button type="submit" style="align-self:flex-start;font:inherit;font-size:15px;font-weight:700;color:#FEFFFA;background:#152242;border:0;border-radius:999px;padding:16px 36px;cursor:pointer">送信する</button>
+</form>
+</div>
+</section>
+
+</main>
+
+<footer style="border-top:1px solid rgba(21,34,66,.14)">
+<div class="wrap" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-top:48px;padding-bottom:56px">
+<img src="/_blob/59c11864403b9485972ca9d5566d42b5" alt="Wozzy" style="height:52px;width:auto">
+<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:center;font-size:13px;color:rgba(21,34,66,.65)">
+<a id="privacy" href="#privacy" style="color:rgba(21,34,66,.72);text-decoration:none">プライバシーポリシー</a>
+<a href="https://spolynks.com" style="color:rgba(21,34,66,.72);text-decoration:none">Spolynks</a>
+<small style="font-size:13px">© 2027 Wozzy Inc.</small>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3700}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
