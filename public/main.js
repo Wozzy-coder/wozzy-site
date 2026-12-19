@@ -1,4 +1,4 @@
-// 株式会社Wozzy — UI のモーション
+// Wozzy — UI のモーション
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
