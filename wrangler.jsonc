@@ -2,22 +2,39 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "wozzy-site",
   "compatibility_date": "2026-12-01",
-  // 静的アセットのみ（Worker スクリプトなし）
+  // お問い合わせの送信（/api/contact）だけ Worker で受け、ほかは public/ の静的アセットを返す
+  "main": "src/worker.js",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none"
+    "not_found_handling": "none",
+    "run_worker_first": ["/api/*"]
   },
+  // お問い合わせメール（Cloudflare Email Service）。送り先は contact@wozzy.jp だけに制限する
+  "send_email": [{ "name": "EMAIL", "destination_address": "contact@wozzy.jp" }],
+  "vars": {
+    "CONTACT_TO": "contact@wozzy.jp",
+    // 送信元は Email Service に登録済みのドメインのアドレスにする
+    "CONTACT_FROM": "Wozzy お問い合わせフォーム <noreply@spolynks.com>"
+  },
+  // 任意の秘密：TURNSTILE_SECRET_KEY（設定するとフォームでボット確認をする。README 参照）
   // 本番ドメイン。www.wozzy.jp → wozzy.jp のリダイレクトは README の手順（Cloudflare のリダイレクトルール）で設定する
   "routes": [
     { "pattern": "wozzy.jp", "custom_domain": true }
   ],
   // 確認用：npm run deploy:dev で wozzy-site-dev.<アカウント>.workers.dev に公開（wozzy.jp には影響しない）
+  // env の中には vars と send_email が引き継がれないので、同じものを書く
   "env": {
     "dev": {
       "name": "wozzy-site-dev",
       "workers_dev": true,
-      "routes": []
+      "routes": [],
+      "send_email": [{ "name": "EMAIL", "destination_address": "contact@wozzy.jp" }],
+      "vars": {
+        "CONTACT_TO": "contact@wozzy.jp",
+        "CONTACT_FROM": "Wozzy お問い合わせフォーム（dev） <noreply@spolynks.com>"
+      }
     }
   }
 }

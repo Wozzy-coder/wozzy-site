@@ -1,17 +1,20 @@
 # wozzy-site
 
-株式会社Wozzy のコーポレートサイト（https://wozzy.jp）。Tailwind CSS v4 でビルドした静的サイトを Cloudflare Workers（静的アセット）で配信しています。
+Wozzy のコーポレートサイト（https://wozzy.jp）。Tailwind CSS v4 でビルドした静的サイトを Cloudflare Workers（静的アセット）で配信し、お問い合わせフォームの送信だけを Worker で受けています。
 
 ## 構成
 
 ```
 wozzy-site/
-├─ wrangler.jsonc        # Workers の設定（assets.directory: ./public）
-├─ package.json          # Tailwind のビルドスクリプト
+├─ wrangler.jsonc        # Workers の設定（静的アセット ./public、メール送信）
+├─ package.json          # ビルド・テストのスクリプト
 ├─ src/input.css         # @import "tailwindcss"; と @theme（色・フォント）
+├─ src/worker.js         # /api/contact だけ受け、ほかは静的アセットを返す
+├─ src/contact.js        # お問い合わせの送信（入力チェック・メール送信）
+├─ tests/                # npm test（node --test）
 ├─ public/               # 配信されるファイル
 │  ├─ index.html         # トップページ
-│  ├─ privacy.html       # /privacy（プライバシーポリシー、本文は準備中）
+│  ├─ privacy.html       # /privacy（プライバシーポリシー）
 │  ├─ styles.css         # ビルド結果（npm run build で生成）
 │  ├─ _headers           # レスポンスヘッダー
 │  ├─ favicon.ico ほか    # ファビコン
@@ -35,6 +38,19 @@ npm run dev     # ビルドして http://localhost:8787 で Workers と同じ動
 ```
 
 HTML のクラスを変えたら `npm run build` で `public/styles.css` を作り直してコミットしてください（デプロイ時もビルドしますが、リポジトリの中身とずれないようにするため）。
+
+## お問い合わせフォーム
+
+フォームの内容は `POST /api/contact` で Worker に送られ、Cloudflare Email Service（`send_email` バインディング `EMAIL`）で `contact@wozzy.jp` に届きます。届いたメールの返信先は、フォームに入力されたメールアドレスです。
+
+- 送り先は `wrangler.jsonc` の `send_email.destination_address` で `contact@wozzy.jp` だけに制限しています（ほかの宛先には送れません）
+- 送信元は変数 `CONTACT_FROM`。Email Service に登録済みのドメインのアドレスにします（今は `noreply@spolynks.com`）。`noreply@wozzy.jp` にしたいときは、先に Email Service で wozzy.jp を送信ドメインとして登録する（`_dmarc.wozzy.jp` が無いと `p=reject` の DMARC が足されるので、Google Workspace のメール設定（SPF・DKIM）を確認してから）
+- 別サイトからの送信は断る、入力の長さ・形式のチェック、ボット対策の隠し項目あり
+- 迷惑な送信が増えたら Turnstile を使う：ウィジェットを作り、秘密 `TURNSTILE_SECRET_KEY` を Worker に設定し、フォームにウィジェットを置く
+
+```bash
+npm test
+```
 
 ## 確認用（dev）に公開
 
