@@ -6,7 +6,7 @@ export const CONTACT_PATH = '/api/contact';
 
 const KINDS = ['サービスについて', '施設の掲載・協業について', '取材について', 'そのほか'];
 const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]+$/;
-const LIMITS = { name: 100, mail: 254, body: 5000 };
+const LIMITS = { name: 100, mail: 254, org: 100, body: 5000 };
 
 const json = (status, data) =>
   new Response(JSON.stringify(data), {
@@ -41,22 +41,40 @@ function sameOrigin(request) {
   }
 }
 
+/** 全角の数字・記号を半角にし、空白をまとめる（電話番号用） */
+function normalizeTel(v) {
+  return oneLine(v)
+    .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+    .replace(/[－ー―‐]/g, '-')
+    .replace(/＋/g, '+')
+    .replace(/（/g, '(')
+    .replace(/）/g, ')')
+    .replace(/\s+/g, ' ');
+}
+const TEL_RE = /^\+?[0-9()\- ]+$/;
+const telDigits = (v) => v.replace(/\D/g, '').length;
+
 /** 入力を確かめて、送る内容を返す。だめなときは { error } */
 export function validate(f) {
   const kind = oneLine(f.kind);
   const name = oneLine(f.name);
   const mail = oneLine(f.mail);
+  const tel = normalizeTel(f.tel);
+  const org = oneLine(f.org);
   const body = multiLine(f.body);
   if (!KINDS.includes(kind)) return { error: 'ご用件を選んでください。' };
   if (!name) return { error: 'お名前を入力してください。' };
   if (name.length > LIMITS.name) return { error: `お名前は${LIMITS.name}文字以内で入力してください。` };
   if (!mail || mail.length > LIMITS.mail || !EMAIL_RE.test(mail)) return { error: 'メールアドレスを正しく入力してください。' };
-  if (!body) return { error: '内容を入力してください。' };
-  if (body.length > LIMITS.body) return { error: `内容は${LIMITS.body}文字以内で入力してください。` };
-  return { kind, name, mail, body };
+  if (!tel) return { error: '電話番号を入力してください。' };
+  if (!TEL_RE.test(tel) || telDigits(tel) < 10 || telDigits(tel) > 15) return { error: '電話番号を正しく入力してください。' };
+  if (org.length > LIMITS.org) return { error: `会社名/組織名は${LIMITS.org}文字以内で入力してください。` };
+  if (!body) return { error: 'お問い合わせ内容を入力してください。' };
+  if (body.length > LIMITS.body) return { error: `お問い合わせ内容は${LIMITS.body}文字以内で入力してください。` };
+  return { kind, name, mail, tel, org, body };
 }
 
-export function buildMessage({ kind, name, mail, body }, { now = new Date(), ip = '' } = {}) {
+export function buildMessage({ kind, name, mail, tel, org, body }, { now = new Date(), ip = '' } = {}) {
   const at = new Intl.DateTimeFormat('ja-JP', {
     timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
   }).format(now);
@@ -68,6 +86,8 @@ export function buildMessage({ kind, name, mail, body }, { now = new Date(), ip 
     `ご用件：${kind}`,
     `お名前：${name}`,
     `メールアドレス：${mail}`,
+    `電話番号：${tel}`,
+    `会社名/組織名：${org || '（未入力）'}`,
     `送信日時：${at}`,
     ...(ip ? [`送信元IP：${ip}`] : []),
     '',
