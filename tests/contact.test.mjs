@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { handleContact, validate, buildMessage } from '../src/contact.js';
 
 const ORIGIN = 'https://wozzy.jp';
-const good = { kind: 'サービスについて', name: '山田 太郎', mail: 'taro@example.com', body: 'こんにちは。\n質問があります。', website: '' };
+const good = { kind: 'サービスについて', name: '山田 太郎', mail: 'taro@example.com', tel: '03-1234-5678', org: '', body: 'こんにちは。\n質問があります。', website: '' };
 
 function env(over = {}) {
   const sent = [];
@@ -35,6 +35,8 @@ test('正しい入力なら contact@wozzy.jp に送り、返信先は入力し�
   assert.equal(m.subject, '【お問い合わせ】サービスについて｜山田 太郎 様');
   assert.match(m.text, /お名前：山田 太郎/);
   assert.match(m.text, /メールアドレス：taro@example\.com/);
+  assert.match(m.text, /電話番号：03-1234-5678/);
+  assert.match(m.text, /会社名\/組織名：（未入力）/);
   assert.match(m.text, /送信元IP：203\.0\.113\.5/);
   assert.match(m.text, /こんにちは。\n質問があります。/);
 });
@@ -71,6 +73,11 @@ test('入力の不備は 400 と理由を返し、送らない', async () => {
     [{ name: 'あ'.repeat(101) }, '100文字'],
     [{ mail: 'not-an-email' }, 'メールアドレス'],
     [{ mail: 'a@b.com\nBcc: x@y.com' }, 'メールアドレス'],
+    [{ tel: '' }, '電話番号を入力'],
+    [{ tel: '123' }, '電話番号を正しく'],
+    [{ tel: '03-1234-abcd' }, '電話番号を正しく'],
+    [{ tel: '1'.repeat(16) }, '電話番号を正しく'],
+    [{ org: 'あ'.repeat(101) }, '会社名'],
     [{ body: '   ' }, '内容を入力'],
     [{ body: 'あ'.repeat(5001) }, '5000文字'],
   ];
@@ -108,4 +115,12 @@ test('TURNSTILE_SECRET_KEY があるときは確認に通らないと送らな�
     assert.equal(r.status, 400);
     assert.equal(e.sent.length, 0);
   } finally { globalThis.fetch = origFetch; }
+});
+
+test('電話番号の全角は半角に直し、会社名があれば本文に入れる', async () => {
+  const e = env();
+  const r = await handleContact(req({ ...good, tel: '＋８１ ９０－１２３４－５６７８', org: '株式会社サンプル' }), e);
+  assert.equal(r.status, 200);
+  assert.match(e.sent[0].text, /電話番号：\+81 90-1234-5678/);
+  assert.match(e.sent[0].text, /会社名\/組織名：株式会社サンプル/);
 });
