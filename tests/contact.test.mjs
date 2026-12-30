@@ -124,3 +124,20 @@ test('電話番号の全角は半角に直し、会社名があれば本文に�
   assert.match(e.sent[0].text, /電話番号：\+81 90-1234-5678/);
   assert.match(e.sent[0].text, /会社名\/組織名：株式会社サンプル/);
 });
+
+test('英語版（lang: en）はエラーを英語で返し、メールに英語版からと書く', async () => {
+  const e = env();
+  const bad = await handleContact(req({ ...good, lang: 'en', tel: '' }), e);
+  assert.equal(bad.status, 400);
+  assert.equal((await bad.json()).error, 'Please enter your phone number.');
+  const ok = await handleContact(req({ ...good, lang: 'en' }), e);
+  assert.equal(ok.status, 200);
+  assert.equal(e.sent[0].subject, '【お問い合わせ・英語】サービスについて｜山田 太郎 様');
+  assert.match(e.sent[0].text, /言語：英語/);
+  assert.match(e.sent[0].text, /英語での返信をおすすめします/);
+});
+
+test('英語版のページからの、読む前のエラーも英語', async () => {
+  const r = new Request(`${ORIGIN}/api/contact`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://evil.example', Referer: `${ORIGIN}/en/` }, body: '{}' });
+  assert.match((await (await handleContact(r, env())).json()).error, /could not be sent/);
+});

@@ -2,7 +2,7 @@
   "name": "wozzy-site",
   "version": "1.0.0",
   "private": true,
-  "description": "Wozzy コーポレートサイト（wozzy.jp）",
+  "description": "株式会社Wozzy コーポレートサイト（wozzy.jp）",
   "scripts": {
     "build": "tailwindcss -i ./src/input.css -o ./public/styles.css --minify",
     "watch": "tailwindcss -i ./src/input.css -o ./public/styles.css --watch",
