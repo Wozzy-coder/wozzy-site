@@ -1,6 +1,6 @@
 # wozzy-site
 
-Wozzy のコーポレートサイト（https://wozzy.jp）。Tailwind CSS v4 でビルドした静的サイトを Cloudflare Workers（静的アセット）で配信し、お問い合わせフォームの送信だけを Worker で受けています。
+株式会社Wozzy のコーポレートサイト（https://wozzy.jp）。日本語版と英語版（/en/）があります。Tailwind CSS v4 でビルドした静的サイトを Cloudflare Workers（静的アセット）で配信し、お問い合わせフォームの送信だけを Worker で受けています。
 
 ## 構成
 
@@ -15,6 +15,7 @@ wozzy-site/
 ├─ public/               # 配信されるファイル
 │  ├─ index.html         # トップページ
 │  ├─ privacy.html       # /privacy（プライバシーポリシー）
+│  ├─ en/                # 英語版（/en/、/en/privacy）。文言を変えたら日本語版と両方直す
 │  ├─ styles.css         # ビルド結果（npm run build で生成）
 │  ├─ _headers           # レスポンスヘッダー
 │  ├─ favicon.ico ほか    # ファビコン
